@@ -1,4 +1,5 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mijozlar"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#1f6f5b"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mijozlar"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#1f6f5b"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}#t-round,#t-block,#t-focus{display:none!important}
+</style></head><body>
 <title>Mijozlar Daftari</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@600&display=swap">
@@ -274,12 +275,12 @@ details.prev summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--a
     <input class="search" id="q" type="search" placeholder="Qidirish: N12, nomi, telefon, tuman…" autocomplete="off">
     <div class="tabs" role="tablist">
       <button role="tab" id="t-today" aria-selected="true">Bugun</button>
-      <button role="tab" id="t-round" aria-selected="false">Obxod</button>
+      <button role="tab" id="t-round" aria-selected="false" hidden style="display:none">Obxod</button>
       <button role="tab" id="t-all" aria-selected="false">Hammasi</button>
-      <button role="tab" id="t-block" aria-selected="false">Muqobil yo'q</button>
+      <button role="tab" id="t-block" aria-selected="false" hidden style="display:none">Muqobil yo'q</button>
       <button role="tab" id="t-ours" aria-selected="false">Bizniki</button>
       <button role="tab" id="t-rep" aria-selected="false">Hisobot</button>
-      <button role="tab" id="t-focus" aria-selected="false">⭐ Fokus</button>
+      <button role="tab" id="t-focus" aria-selected="false" hidden style="display:none">⭐ Fokus</button>
       <button role="tab" id="t-ai" aria-selected="false" hidden style="grid-column:span 2">🤖 Maslahatchi</button>
     </div>
   </header>
@@ -373,7 +374,7 @@ details.prev summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--a
 
   <!-- FULL CARD -->
   <section id="v-edit" hidden>
-    <div class="ehead"><button class="back" id="back">← Ro'yxatga</button><button class="aibtn" id="focusBtn" type="button">☆ Fokusga</button><button class="aibtn" id="aiAsk" type="button" hidden>🤖 Maslahat</button><button class="del" id="del">O'chirish</button></div>
+    <div class="ehead"><button class="back" id="back">← Ro'yxatga</button><button class="aibtn" id="focusBtn" type="button" hidden style="display:none">☆ Fokusga</button><button class="aibtn" id="aiAsk" type="button" hidden>🤖 Maslahat</button><button class="del" id="del">O'chirish</button></div>
     <div class="ehero"><h1 id="e_title"></h1><span class="st" id="e_stage"></span></div>
     <div class="sec" id="identSec">
       <h2>Nomi va kontakt</h2>
@@ -613,13 +614,27 @@ async function removeClient(id){
 function renderBanner(){
   const n=Object.keys(CLIENTS).length;
   const b=$("banner");
-  b.innerHTML='<div class="banner ok"><span>'+n+' ta mijoz. Ma\u2019lumot faqat shu telefonda saqlanadi. Vaqti-vaqti bilan zaxira nusxa oling.</span><span style="display:flex;gap:8px;flex-wrap:wrap"><button id="bkExp" type="button">Zaxira nusxa</button><button id="bkImp" type="button">Tiklash</button><button id="bkAi" type="button">AI sozlash</button></span><div id="aiCfg" style="display:none;gap:6px"><span>Anthropic API kaliti (console.anthropic.com). Kalit faqat shu telefonda saqlanadi. AI so\u2019ralganda mijozlar ro\u2019yxati Anthropic\u2019ga yuboriladi, to\u2019lov API hisobingizdan. Boshqa vaqtda ma\u2019lumot telefondan chiqmaydi.</span><input id="aiKey" type="password" autocomplete="off" placeholder="sk-ant-..." style="font:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:8px;width:100%;background:var(--surface);color:var(--ink)"><span style="display:flex;gap:8px"><button id="aiKeySave" type="button">Saqlash</button><button id="aiKeyDel" type="button">Kalitni o\u2019chirish</button></span></div></div><input type="file" id="bkFile" accept=".json,application/json" hidden>';
+  b.innerHTML='<div class="banner ok"><span>'+n+' ta mijoz. Ma\u2019lumot faqat shu telefonda saqlanadi. Vaqti-vaqti bilan zaxira nusxa oling.</span><span style="display:flex;gap:8px;flex-wrap:wrap"><button id="bkExp" type="button">Zaxira nusxa</button><button id="bkImp" type="button">Tiklash</button><button id="bkCl" type="button">Claude\u2019dan so\u2019rash</button><button id="bkAi" type="button">AI sozlash</button></span><div id="aiCfg" style="display:none;gap:6px"><span>Anthropic API kaliti (console.anthropic.com). Kalit faqat shu telefonda saqlanadi. AI so\u2019ralganda mijozlar ro\u2019yxati Anthropic\u2019ga yuboriladi, to\u2019lov API hisobingizdan. Boshqa vaqtda ma\u2019lumot telefondan chiqmaydi.</span><input id="aiKey" type="password" autocomplete="off" placeholder="sk-ant-..." style="font:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:8px;width:100%;background:var(--surface);color:var(--ink)"><span style="display:flex;gap:8px"><button id="aiKeySave" type="button">Saqlash</button><button id="aiKeyDel" type="button">Kalitni o\u2019chirish</button></span></div><div id="clCfg" style="display:none;gap:6px"><span>Savolingizni yozing. \u201cYuborish\u201d bosilganda mijozlar fayli va savol Claude ilovasiga uzatiladi (Ulashish oynasidan Claude ni tanlang). Claude obunangizdan foydalaniladi, alohida to\u2019lov yo\u2019q.</span><textarea id="clQ" rows="3" placeholder="Masalan: qaysi mijozlarga bugun qo\u2019ng\u2019iroq qilay?" style="font:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:8px;width:100%;background:var(--surface);color:var(--ink)"></textarea><span style="display:flex;gap:8px"><button id="clSend" type="button">Yuborish</button></span></div></div><input type="file" id="bkFile" accept=".json,application/json" hidden>';
   $("bkExp").onclick=exportBackup;
   $("bkImp").onclick=()=>$("bkFile").click();
+  $("bkCl").onclick=()=>{const p=$("clCfg");p.style.display=p.style.display==="none"?"grid":"none"};
+  $("clSend").onclick=sendToClaude;
   $("bkAi").onclick=()=>{const p=$("aiCfg");p.style.display=p.style.display==="none"?"grid":"none";if(p.style.display==="grid"){$("aiKey").value="";$("aiKey").placeholder=lsGet("aikey")?"Kalit saqlangan. Yangisini kiritish mumkin":"sk-ant-..."}};
   $("aiKeySave").onclick=()=>{const v=$("aiKey").value.trim();if(!v){alertMsg("Kalitni kiriting");return}lsSet("aikey",v);aiSetup();$("aiCfg").style.display="none";alertMsg("AI yoqildi")};
   $("aiKeyDel").onclick=()=>{lsSet("aikey",null);aiSetup();$("aiCfg").style.display="none";alertMsg("AI kaliti o\u2019chirildi")};
   $("bkFile").onchange=e=>{const f=e.target.files&&e.target.files[0];if(f)importBackup(f);e.target.value=""};
+}
+async function sendToClaude(){
+  const q=($("clQ").value||"").trim();
+  if(!q){$("clQ").focus();return}
+  const n=Object.keys(CLIENTS).length;
+  const text="Bu mening mijozlar daftarim ("+n+" ta mijoz, biriktirilgan fayl JSON formatida: ism, telefon, manzil, bosqich, keyingi qadam sanasi, tashrif izohlari). Fayl asosida o\u2019zbek tilida javob ber.\n\nSavolim: "+q;
+  const file=new File([JSON.stringify(CLIENTS)],"mijozlar-daftari.txt",{type:"text/plain"});
+  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:text,title:"Mijozlar daftari"});return}}catch(e){if(e&&e.name==="AbortError")return}
+  try{await navigator.clipboard.writeText(text)}catch(e){}
+  const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download=file.name;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);
+  alertMsg("Savol nusxalandi, fayl yuklandi. Claude ilovasida ikkalasini qo\u2019shing.");
 }
 async function exportBackup(){
   const data=JSON.stringify(CLIENTS);
@@ -662,6 +677,7 @@ const isOtherMgr=c=>c.stage==="other";
 const srcOrder=c=>{const i=SRC.findIndex(x=>x[0]===c.src);return i<0?9:i};
 const byReason=L=>{const out=[];[...REASONS.filter(r=>r[0]!=="ours"),["","Sababi yozilmagan"]].forEach(([v,l])=>{const g=L.filter(c=>v?c.lostReason===v:!REASONS.some(r=>r[0]!=="ours"&&r[0]===c.lostReason));if(g.length)out.push(`<div class="count" style="margin-top:12px;font-weight:600;color:var(--bad)">↳ ${esc(l)} — ${g.length} ta</div>`+g.sort(byCode).map(cardHtml).join(""))});return out.join("")};
 const byCode=(a,b)=>srcOrder(a)-srcOrder(b)||(a.seq||0)-(b.seq||0)||String(a.name).localeCompare(String(b.name));
+const byDate=(a,b)=>{const t=todayStr();const g=c=>!c.nextDate?1:c.nextDate<=t?0:2;const ga=g(a),gb=g(b);if(ga!==gb)return ga-gb;if(ga!==1)return String(a.nextDate).localeCompare(String(b.nextDate))||byCode(a,b);return byCode(a,b)};
 function matches(c){if(!q)return true;return [USE_TAG[c.use]||"",c.useNote,codeOf(c),c.name,c.region,c.landmark,c.c1name,c.c1phone,c.c2name,c.c2phone,c.current,c.srcNote,lbl(TYPES,c.type),...(c.products||[]).map(prodLabel),...Object.values(c.items||{}).map(i=>i.brand||""),c.address||""].join(" ").toLowerCase().includes(q)}
 function dueCls(c){const t=todayStr();if(!c.nextDate)return"none";return c.nextDate<t?"over":c.nextDate===t?"today":""}
 function prodTags(c){return (c.products||[]).filter(v=>v!=="oil"||(c.products||[]).length>1).map(v=>`<span class="tag">${esc(prodLabel(v))}</span>`).join("")}
@@ -749,8 +765,8 @@ function render(){
   }
   if(tab==="ours"){
     $("chips").innerHTML="";
-    const mine=all.filter(c=>srcOk(c)&&isOurs(c)&&matches(c)).sort(byCode);
-    const other=all.filter(c=>srcOk(c)&&isOtherMgr(c)&&matches(c)).sort(byCode);
+    const mine=all.filter(c=>srcOk(c)&&isOurs(c)&&matches(c)).sort(byDate);
+    const other=all.filter(c=>srcOk(c)&&isOtherMgr(c)&&matches(c)).sort(byDate);
     $("count").textContent=`${mine.length} ta mendan oladi · ${other.length} ta boshqa menejerimiz orqali`;
     let html=`<div class="bgrp"><b>Mendan oladi</b><span>${mine.length} ta · sinov, qayta va doimiy</span></div>`+(mine.length?mine.map(cardHtml).join(""):`<div class="empty">Hali yo'q. Mijoz birinchi buyurtma bersa, bosqichini "Sinov buyurtma" qiling — shu yerga tushadi.</div>`);
     html+=`<div class="bgrp"><b>Bizdan oladi — boshqa menejerimiz orqali</b><span>${other.length} ta · biz bilan ishlamay qo'ysa, belgini olib tashlang — Obxodga qaytadi</span></div>`+(other.length?other.map(cardHtml).join(""):`<div class="empty">Yo'q</div>`);
